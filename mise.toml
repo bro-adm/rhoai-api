@@ -1,0 +1,26 @@
+[tools]
+go = "1.27.0"
+"go:github.com/gotesttools/gotestfmt/v2/cmd/gotestfmt" = "latest"
+
+[env]
+_.path = "{{config_root}}/bin"
+
+GOFLAGS = "-buildvcs=false"
+GOTOOLCHAIN = "auto"
+GOPROXY = "https://proxy.golang.org,direct"
+GOSUMDB = "sum.golang.org"
+CGO_ENABLED = 0
+# Repo does not vendor; shadows an inherited GOFLAGS=-mod=vendor -trimpath.
+
+QUAY_USER = "rh-ee-lbondy"
+REPO = "quay.io/rh-ee-lbondy/rhoai-api"
+TAG = "latest"
+CONTAINER_ENGINE_EXTRA_FLAGS = "--platform linux/amd64"
+
+# GOEXPERIMENT is NOT set here. The image tasks below pass
+# GOEXPERIMENT=jsonv2 instead: "none" disabled the jsonv2 experiment that
+# prometheus/common/model needs on Go 1.27 ("build constraints exclude all
+# Go files in .../encoding/json/v2"), breaking local go test/build AND the
+# container builds. jsonv2 keeps strictfipsruntime off (the Dockerfiles'
+# default needs cgo, which the CGO_ENABLED=0 cross-builds don't have).
+
